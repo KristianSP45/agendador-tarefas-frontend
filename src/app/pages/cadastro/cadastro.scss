@@ -1,0 +1,23 @@
+.componente-cadastro {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #5a7eff;
+}
+
+.componente-cadastro mad-card {
+    width: 400px;
+    padding: 20px;
+}
+
+.componente-cadastro {
+    .mdc-notched-outline__leading {
+    border-radius: 25px 0 0 25px;
+    min-width: 25px;
+  }
+
+  .mdc-notched-outline__trailing {
+    border-radius: 0 25px 25px 0;
+  }
+}
