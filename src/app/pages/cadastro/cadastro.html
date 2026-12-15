@@ -4,18 +4,20 @@
             <mat-card-title>Cadastro de Usuário</mat-card-title>
         </mat-card-header>
         <mat-card-content>
-            <mat-form-field appearance="outline" class="full-width">
-                <mat-label>Nome Completo</mat-label>
-                <input matInput placeholder="Digite sua nome completo">
-            </mat-form-field>
-            <mat-form-field appearance="outline" class="full-width">
-                <mat-label>Email</mat-label>
-                <input matInput placeholder="Digite seu email">
-            </mat-form-field>
-            <input-password-field></input-password-field>
+            <form [formGroup]="form">
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Nome Completo</mat-label>
+                    <input matInput formControlName="fullName" placeholder="Digite sua nome completo">
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Email</mat-label>
+                    <input matInput formControlName="email" placeholder="Digite seu email">
+                </mat-form-field>
+                <input-password-field [control]="passwordControl"></input-password-field>
+            </form>
         </mat-card-content>
         <mat-card-actions>
-            <button matButton="elevated" class="full-width">Cadastro</button>
+            <button matButton="elevated" class="full-width" (click)="submit()">Cadastro</button>
         </mat-card-actions>
     </mat-card>
 </div>
