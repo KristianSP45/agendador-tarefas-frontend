@@ -8,10 +8,8 @@
                 <mat-form-field appearance="outline" class="full-width">
                     <mat-label>Nome Completo</mat-label>
                     <input matInput formControlName="fullName" placeholder="Digite sua nome completo">
-                    @if (form.get('fullName')?.hasError('required')) {
-                    <mat-error>O nome completo é obrigatório</mat-error>
-                    } @else if (form.get('fullName')?.hasError('minlength')) {
-                    <mat-error>Digite pelo menos 10 caracteres</mat-error>
+                    @if (fullNameErros) {
+                    <mat-error>{{ fullNameErros }}</mat-error>
                     }
                 </mat-form-field>
                 <mat-form-field appearance="outline" class="full-width">

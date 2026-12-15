@@ -29,6 +29,13 @@ export class Cadastro {
     return this.form.get('password') as FormControl
   }
 
+  get fullNameErros(): string | null {
+    const control = this.form.get('fullName')
+    if (control?.hasError('required')) return 'O nome completo é obrigatório'
+    if (control?.hasError('minlength')) return 'Digite pelo menos 10 caracteres'
+    return null
+  }
+
   submit() {
     if(this.form.invalid){
       this.form.markAllAsTouched()
