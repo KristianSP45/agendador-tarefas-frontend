@@ -21,7 +21,7 @@ export class Cadastro {
     this.form = this.formBuilder.group({
       fullName: ['', [Validators.required, Validators.minLength(10)]],
       email: ['', [Validators.required, Validators.email]],
-      password: ['']
+      password: ['', [Validators.required, Validators.minLength(6)]]
     })
   }
 
