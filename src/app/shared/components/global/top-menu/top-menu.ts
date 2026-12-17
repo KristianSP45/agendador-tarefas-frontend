@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import {MatIconModule} from '@angular/material/icon';
 import {MatButtonModule} from '@angular/material/button';
 import {MatToolbarModule} from '@angular/material/toolbar';
-import { RouterModule } from '@angular/router';
+import { NavigationEnd, Router, RouterModule } from '@angular/router';
+import { filter, Subscribable, Subscriber, Subscription } from 'rxjs';
 
 @Component({
   imports: [MatToolbarModule, MatButtonModule, MatIconModule, RouterModule],
@@ -10,8 +11,29 @@ import { RouterModule } from '@angular/router';
   styleUrl: './top-menu.scss',
   templateUrl: './top-menu.html',
 })
-export class TopMenu {
+export class TopMenu implements OnInit, OnDestroy{
 
   appLogo = "assets/image.png"
 
+  rotaAtual: string = ""
+  inscricaoRota!: Subscription
+
+  constructor(private router: Router){}
+
+  ngOnInit(): void {
+    this.rotaAtual = this.router.url
+    this.inscricaoRota = this.router.events
+    .pipe(filter(event => event instanceof NavigationEnd))
+    .subscribe((evento: NavigationEnd) => {
+      this.rotaAtual = evento.url
+    })
+  }
+
+  ngOnDestroy(): void {
+    this.inscricaoRota.unsubscribe()
+  }
+
+  estaNaRotaRegister(): boolean {
+    return this.rotaAtual === '/register'
+  }
 }
