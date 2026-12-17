@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
-import { Cadastro } from './pages/cadastro/cadastro';
+import { Register } from './pages/register/register';
 
 export const routes: Routes = [
-    {path: 'cadastro', component: Cadastro}
+    {path: 'register', component: Register}
 ];

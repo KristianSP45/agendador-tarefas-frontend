@@ -1,5 +1,5 @@
 import { Component, ViewEncapsulation } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
+import { MatButtonModule }from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatSelectModule } from '@angular/material/select';
 import { MatInputModule } from '@angular/material/input';
@@ -9,12 +9,12 @@ import { ReactiveFormsModule, FormBuilder, FormGroup, FormControl, Validators } 
 
 @Component({
   imports: [MatCardModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, PasswordField, ReactiveFormsModule],
-  selector: 'app-cadastro',
-  styleUrl: './cadastro.scss',
-  templateUrl: './cadastro.html',
+  selector: 'app-register',
+  styleUrl: './register.scss',
+  templateUrl: './register.html',
   encapsulation: ViewEncapsulation.None
 })
-export class Cadastro {
+export class Register {
   form: FormGroup
 
   constructor(private formBuilder: FormBuilder) {
