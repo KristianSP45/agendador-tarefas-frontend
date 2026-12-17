@@ -1,0 +1,17 @@
+<mat-toolbar class="app-top-menu-toolbar">
+    <span class="logo">
+        <a routerLink="/">
+            <img [src]="appLogo" alt="Logo" class="logo-img">
+        </a>
+    </span>
+
+    <span class="spacer"></span>
+
+    <a matButton>Agendar</a>
+    <a matButton>Contato</a>
+
+    <span class="spacer"></span>
+
+    <button matButton="elevated">Entrar</button>
+    <button matButton="elevated" routerLink="/register">Cadastrar-se</button>
+</mat-toolbar>
