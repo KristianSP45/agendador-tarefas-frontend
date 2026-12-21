@@ -1,9 +1,10 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
-import {MatIconModule} from '@angular/material/icon';
-import {MatButtonModule} from '@angular/material/button';
-import {MatToolbarModule} from '@angular/material/toolbar';
-import { NavigationEnd, Router, RouterModule } from '@angular/router';
-import { filter, Subscribable, Subscriber, Subscription } from 'rxjs';
+import { Component, inject, OnDestroy, OnInit } from '@angular/core';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { RouterModule } from '@angular/router';
+import { Subscription } from 'rxjs';
+import { RouterState } from '../../../../core/router/router-state';
 
 @Component({
   imports: [MatToolbarModule, MatButtonModule, MatIconModule, RouterModule],
@@ -11,21 +12,17 @@ import { filter, Subscribable, Subscriber, Subscription } from 'rxjs';
   styleUrl: './top-menu.scss',
   templateUrl: './top-menu.html',
 })
-export class TopMenu implements OnInit, OnDestroy{
+export class TopMenu implements OnInit, OnDestroy {
 
-  appLogo = "assets/image.png"
-
-  rotaAtual: string = ""
+  appLogo = 'assets/image.png'
+  rotaAtual: string = ''
   inscricaoRota!: Subscription
 
-  constructor(private router: Router){}
+  private routerService = inject(RouterState)
 
   ngOnInit(): void {
-    this.rotaAtual = this.router.url
-    this.inscricaoRota = this.router.events
-    .pipe(filter(event => event instanceof NavigationEnd))
-    .subscribe((evento: NavigationEnd) => {
-      this.rotaAtual = evento.url
+    this.inscricaoRota = this.routerService.rotaAtual$.subscribe(url => {
+      this.rotaAtual = url
     })
   }
 
