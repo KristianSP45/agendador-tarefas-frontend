@@ -12,6 +12,6 @@
 
     <span class="spacer"></span>
 
-    <button matButton="elevated">Entrar</button>
+    <button matButton="elevated" [disabled]="estaNaRotaLogin()" routerLink="/login">Entrar</button>
     <button matButton="elevated" [disabled]="estaNaRotaRegister()" routerLink="/register">Cadastrar-se</button>
 </mat-toolbar>
