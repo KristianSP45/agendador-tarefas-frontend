@@ -12,8 +12,10 @@ import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
 
 @Component({
-  imports: [MatCardModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, PasswordField, ReactiveFormsModule,
-    MatProgressSpinnerModule
+  imports: [MatCardModule, MatButtonModule, 
+    MatFormFieldModule, MatInputModule, 
+    MatSelectModule, PasswordField, 
+    ReactiveFormsModule, MatProgressSpinnerModule
   ],
   selector: 'app-register',
   styleUrl: './register.scss',
