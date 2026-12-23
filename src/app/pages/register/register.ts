@@ -10,6 +10,7 @@ import { User } from '../../services/user';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
+import { Auth } from '../../services/auth';
 
 @Component({
   imports: [MatCardModule, MatButtonModule, 
@@ -26,14 +27,22 @@ export class Register {
   form: FormGroup
   isLoading = signal(false);
 
-  constructor(private formBuilder: FormBuilder, private userService: User,
-    private router: Router
+  constructor(private formBuilder: FormBuilder, 
+    private userService: User,
+    private router: Router,
+    private auth: Auth,
   ) {
     this.form = this.formBuilder.group({
       nome: ['', [Validators.required, Validators.minLength(10)]],
       email: ['', [Validators.required, Validators.email]],
       senha: ['', [Validators.required, Validators.minLength(6)]]
     })
+  }
+
+  ngOnInit(): void {
+    if (this.auth.isLoggedIn()) {
+      this.router.navigate(['/tasks'])
+    }
   }
 
   get passwordControl(): FormControl {
