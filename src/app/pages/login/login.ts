@@ -27,15 +27,21 @@ export class Login {
   isLoading = signal(false);
 
   constructor(
-    private formBuilder: FormBuilder, 
+    private formBuilder: FormBuilder,
     private userService: User,
     private router: Router,
     private auth: Auth,
   ) {
     this.form = this.formBuilder.group({
-      email: this.formBuilder.control('', { validators: [Validators.required, Validators.email], nonNullable:true}),
-      senha: this.formBuilder.control('', { validators: [Validators.required, Validators.minLength(6)], nonNullable:true}),
+      email: this.formBuilder.control('', { validators: [Validators.required, Validators.email], nonNullable: true }),
+      senha: this.formBuilder.control('', { validators: [Validators.required, Validators.minLength(6)], nonNullable: true }),
     })
+  }
+
+  ngOnInit(): void {
+    if (this.auth.isLoggedIn()) {
+      this.router.navigate(['/tasks'])
+    }
   }
 
   get passwordControl(): FormControl {
@@ -57,7 +63,12 @@ export class Login {
       .subscribe({
         next: (response) => {
           this.auth.saveToken(response)
-          this.router.navigate(['/'])
+          this.userService.getUserByEmail(response).subscribe({
+            next: (user) => {
+              this.auth.saveUser(user)
+            }
+          })
+          this.router.navigate(['/tasks'])
         },
         error: (error) => {
           console.error('Erro ao entrar', error);
