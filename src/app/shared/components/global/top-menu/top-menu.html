@@ -5,6 +5,7 @@
         </a>
     </span>
 
+    @if (!estaLogado) {
     <span class="spacer"></span>
 
     <a matButton>Agendar</a>
@@ -14,4 +15,13 @@
 
     <button matButton="elevated" [disabled]="estaNaRotaLogin()" routerLink="/login">Entrar</button>
     <button matButton="elevated" [disabled]="estaNaRotaRegister()" routerLink="/register">Cadastrar-se</button>
+    } @else if (estaLogado) {
+    <div mat-card-avatar [matMenuTriggerFor]="menu" class="avatar-usuario">{{pegarInicialUsuario()}}</div>
+    <mat-menu #menu="matMenu">
+        <button mat-menu-item>Meus Dados</button>
+        <button mat-menu-item (click)="logout()">Sair</button>
+    </mat-menu>
+    }
+
+
 </mat-toolbar>

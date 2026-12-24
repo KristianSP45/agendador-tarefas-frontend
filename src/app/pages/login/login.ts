@@ -27,14 +27,14 @@ export class Login {
   isLoading = signal(false);
 
   constructor(
-    private formBuilder: FormBuilder, 
+    private formBuilder: FormBuilder,
     private userService: User,
     private router: Router,
     private auth: Auth,
   ) {
     this.form = this.formBuilder.group({
-      email: this.formBuilder.control('', { validators: [Validators.required, Validators.email], nonNullable:true}),
-      senha: this.formBuilder.control('', { validators: [Validators.required, Validators.minLength(6)], nonNullable:true}),
+      email: this.formBuilder.control('', { validators: [Validators.required, Validators.email], nonNullable: true }),
+      senha: this.formBuilder.control('', { validators: [Validators.required, Validators.minLength(6)], nonNullable: true }),
     })
   }
 
@@ -63,6 +63,11 @@ export class Login {
       .subscribe({
         next: (response) => {
           this.auth.saveToken(response)
+          this.userService.getUserByEmail(response).subscribe({
+            next: (user) => {
+              this.auth.saveUser(user)
+            }
+          })
           this.router.navigate(['/tasks'])
         },
         error: (error) => {
