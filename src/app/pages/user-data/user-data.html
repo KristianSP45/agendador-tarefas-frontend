@@ -13,8 +13,62 @@
                 <input matInput formControlName="email">
             </mat-form-field>
         </form>
+        <h3>Endereços</h3>
+        <mat-list>
+            @for (item of user()?.enderecos ?? []; track item.cep) {
+            <div class="item-wrapper">
+                <div class="item-text">
+                    <mat-list-item [matTooltip]="`
+                    ${item.rua}, 
+                    ${item.numero}, 
+                    ${item.complemento ? `item.complemento,` : ''} 
+                    ${item.cidade}, 
+                    ${item.estado}, 
+                    ${item.cep}`"
+                    [matTooltipPosition]="'above'">
+                        {{item.rua}}, {{item.numero}},
+                        @if (item.complemento) { <span>{{item.complemento}}</span> }
+                        {{item.cidade}}, {{item.estado}},
+                        {{item.cep}}
+                    </mat-list-item>
+                </div>
+                <div class="item-action">
+                    <button matIconButton (click)="editarEndereco(item)">
+                        <mat-icon>edit</mat-icon>
+                    </button>
+                    <button matIconButton>
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </div>
+            </div>
+
+
+            }
+        </mat-list>
+
+        <button matButton (click)="cadastrarEndereco()">+ Adicionar Endereços</button>
+
+        <h3>Telefones</h3>
+        <mat-list>
+            @for (item of user()?.telefones ?? []; track item.numero) {
+            <div class="item-wrapper">
+                <div class="item-text">
+                    <mat-list-item>{{item.ddd}} {{item.numero}}</mat-list-item>
+                </div>
+                <div class="item-action">
+                    <button matIconButton (click)="editarTelefone(item)">
+                        <mat-icon>edit</mat-icon>
+                    </button>
+                    <button matIconButton>
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </div>
+            </div>
+
+
+            }
+        </mat-list>
+
+        <button matButton (click)="cadastrarTelefone()">+ Adicionar Telefone</button>
     </mat-card-content>
-    <mat-card-actions>
-        <button matButton>Learn More</button>
-    </mat-card-actions>
 </mat-card>

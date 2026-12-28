@@ -1,0 +1,22 @@
+<h2 mat-dialog-title>{{data.title}}</h2>
+<mat-dialog-content>
+  <form [formGroup]="form">
+
+    @for (item of fields; track item.name) {
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>{{item.label}}</mat-label>
+      <input matInput [type]="item.type || 'text'" [formControlName]="item.name" />
+      @if (item.button) {
+      <button matIconButton matSuffix (click)="item.button.callback(form.get(item.name)?.value, dialogRef)">
+        <mat-icon>{{item.button.icon}}</mat-icon>
+      </button>
+      }
+    </mat-form-field>
+    }
+
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button matButton (click)="onCancel()">Cancelar</button>
+  <button matButton (click)="onSave()">Salvar</button>
+</mat-dialog-actions>
